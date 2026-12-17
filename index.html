@@ -5,56 +5,50 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SkillMart - Marketplace Jasa & Produk Digital</title>
 <style>
-body{font-family:Arial,sans-serif;margin:0;background:#f6f7fb;color:#111}
+body{font-family:Arial,sans-serif;margin:0;background:#f3f4f6}
 header{background:#111827;color:white;padding:16px 20px;display:flex;justify-content:space-between;align-items:center}
 .logo{font-size:24px;font-weight:bold}
 .logo span{color:#22c55e}
-.hero{padding:40px 20px;text-align:center}
+.hero{padding:40px 20px;text-align:center;background:white}
 .hero h1{font-size:32px;margin-bottom:10px}
-.search{width:90%;max-width:500px;padding:14px;border-radius:12px;border:1px solid #ddd;font-size:16px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;padding:20px}
-.card{background:white;border-radius:16px;padding:16px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
-.price{color:#16a34a;font-weight:bold}
-button{background:#22c55e;color:white;border:none;padding:10px 14px;border-radius:10px;width:100%;cursor:pointer}
+.search{width:90%;max-width:500px;padding:12px;border:1px solid #d1d5db;border-radius:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;padding:30px 20px;max-width:1100px;margin:auto}
+.card{background:white;border-radius:12px;padding:20px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.price{color:#16a34a;font-size:20px;font-weight:bold}
+button{background:#22c55e;color:white;border:0;padding:10px 16px;border-radius:8px;cursor:pointer;width:100%}
+footer{text-align:center;padding:24px;color:#6b7280}
 </style>
 </head>
 <body>
 <header>
 <div class="logo">Skill<span>Mart</span></div>
-<div>Keranjang (0)</div>
+<div>🛒 Keranjang (<span id="cartCount">0</span>)</div>
 </header>
 
 <section class="hero">
-<h1>Jual Beli Jasa & Produk Digital</h1>
-<p>Desain, coding, template, e-book, dan preset dalam satu tempat.</p>
+<h1>Marketplace Jasa & Produk Digital</h1>
+<p>Temukan jasa coding, desain, dan produk digital dari kreator Indonesia.</p>
 <input class="search" placeholder="Cari jasa atau produk...">
 </section>
 
-<section class="grid">
-<div class="card">
-<h3>Jasa Bikin Website</h3>
-<p>Landing page modern untuk UMKM</p>
-<p class="price">Rp299.000</p>
-<button>Beli Sekarang</button>
-</div>
-<div class="card">
-<h3>Template Toko Online</h3>
-<p>Template HTML siap pakai</p>
-<p class="price">Rp99.000</p>
-<button>Beli Sekarang</button>
-</div>
-<div class="card">
-<h3>Jasa Desain Logo</h3>
-<p>Logo profesional + revisi</p>
-<p class="price">Rp149.000</p>
-<button>Beli Sekarang</button>
-</div>
-<div class="card">
-<h3>E-book Trading Pemula</h3>
-<p>Risk management dan psikologi</p>
-<p class="price">Rp79.000</p>
-<button>Beli Sekarang</button>
-</div>
-</section>
+<main class="grid">
+<div class="card"><h3>Jasa Bikin Website UMKM</h3><p>Website profil usaha, responsif di HP.</p><p class="price">Rp299.000</p><button onclick="tambahKeranjang()">Beli Sekarang</button></div>
+<div class="card"><h3>Jasa Chatbot AI untuk Toko</h3><p>Chatbot bantu jawab pelanggan otomatis.</p><p class="price">Rp199.000</p><button onclick="tambahKeranjang()">Beli Sekarang</button></div>
+<div class="card"><h3>Desain Logo & Branding</h3><p>Logo, warna brand, dan file siap pakai.</p><p class="price">Rp149.000</p><button onclick="tambahKeranjang()">Beli Sekarang</button></div>
+<div class="card"><h3>E-book Belajar Coding</h3><p>Panduan HTML, CSS, JavaScript untuk pemula.</p><p class="price">Rp49.000</p><button onclick="tambahKeranjang()">Beli Sekarang</button></div>
+<div class="card"><h3>Template Landing Page</h3><p>Template siap edit untuk jualan online.</p><p class="price">Rp79.000</p><button onclick="tambahKeranjang()">Beli Sekarang</button></div>
+<div class="card"><h3>Jasa Edit Video Pendek</h3><p>Edit Reels/TikTok, subtitle, dan musik.</p><p class="price">Rp99.000</p><button onclick="tambahKeranjang()">Beli Sekarang</button></div>
+</main>
+
+<footer>© 2026 SkillMart - Dibuat oleh hartono-skillmart</footer>
+
+<script>
+let keranjang = 0;
+function tambahKeranjang(){
+  keranjang = keranjang + 1;
+  document.getElementById("cartCount").innerText = keranjang;
+  alert("Berhasil masuk keranjang! Total: " + keranjang);
+}
+</script>
 </body>
 </html>
